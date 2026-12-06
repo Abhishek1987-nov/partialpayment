@@ -1,0 +1,34 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "1d311728063ca6ee48d34cc53d312b83"
+name = "Partial Payment"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  # Tags partial-COD orders and stores advance / balance amounts
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create" ]
+  uri = "/webhooks/orders/create"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# payment_customizations: checkout Function (advance deposit + hide COD)
+# customer_read_orders: "Pay remaining balance" in customer accounts
+scopes = "read_orders,write_orders,read_products,write_products,read_payment_customizations,write_payment_customizations,customer_read_orders"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]

@@ -1,0 +1,21 @@
+query CartPaymentMethodsTransformRunInput {
+  cart {
+    cost {
+      subtotalAmount {
+        amount
+      }
+    }
+    choice: attribute(key: "_pcod_choice") {
+      value
+    }
+  }
+  paymentMethods {
+    id
+    name
+  }
+  paymentCustomization {
+    metafield(namespace: "$app:partial-payment-terms", key: "function-configuration") {
+      value
+    }
+  }
+}

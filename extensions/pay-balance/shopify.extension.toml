@@ -1,0 +1,23 @@
+# "Pay remaining balance" for partial-payment orders in new customer accounts.
+# https://shopify.dev/docs/api/customer-account-ui-extensions/latest#configuration
+api_version = "2026-10"
+
+[[extensions]]
+name = "Pay remaining balance"
+handle = "pay-balance"
+type = "ui_extension"
+uid = "bd4f4e38-5db9-4671-115f-e48a358245e794950100"
+
+# Button on each order in the Orders list (and on the order status page).
+# Only shown when the order still has an outstanding balance.
+[[extensions.targeting]]
+module = "./src/MenuActionItem.jsx"
+target = "customer-account.order.action.menu-item.render"
+
+# Modal opened by that button, with the "Pay now" link.
+[[extensions.targeting]]
+module = "./src/PayBalanceModal.jsx"
+target = "customer-account.order.action.render"
+
+[extensions.capabilities]
+api_access = true

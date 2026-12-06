@@ -1,0 +1,9 @@
+{
+  "payRemaining": "Pay remaining balance",
+  "heading": "Pay remaining balance",
+  "summary": "Order {{order}} has {{amount}} left to pay.",
+  "note": "You'll be taken to a secure checkout page to complete the payment.",
+  "payNow": "Pay {{amount}} now",
+  "nothingDue": "This order has nothing left to pay.",
+  "close": "Close"
+}

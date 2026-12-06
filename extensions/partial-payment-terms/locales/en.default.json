@@ -1,0 +1,4 @@
+{
+  "name": "Partial payment terms",
+  "description": "Hides Cash on Delivery above the partial-payment amount and charges only the advance at checkout"
+}

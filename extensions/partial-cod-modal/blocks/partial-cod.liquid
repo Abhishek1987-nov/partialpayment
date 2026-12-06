@@ -1,0 +1,49 @@
+{%- comment -%}
+  Partial COD popup (app embed).
+  Settings (enabled / threshold / percent) come from the app admin page,
+  saved in app.metafields.partial_cod.settings. Texts are editable here.
+{%- endcomment -%}
+<script type="application/json" id="pcod-config">
+  {
+    "remote": {{ app.metafields.partial_cod.settings.value | json }},
+    "title": {{ block.settings.title | json }},
+    "partialLabel": {{ block.settings.partial_label | json }},
+    "partialNote": {{ block.settings.partial_note | json }},
+    "fullLabel": {{ block.settings.full_label | json }},
+    "fullNote": {{ block.settings.full_note | json }},
+    "button": {{ block.settings.button | json }},
+    "accent": {{ block.settings.accent | json }},
+    "currency": {{ cart.currency.iso_code | json }}
+  }
+</script>
+{%- if block.settings.hide_express -%}
+  <style>
+    .shopify-payment-button, .additional-checkout-buttons, [data-shopify="payment-button"] { display: none !important; }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Partial COD popup",
+  "target": "body",
+  "javascript": "partial-cod.js",
+  "stylesheet": "partial-cod.css",
+  "settings": [
+    { "type": "paragraph", "content": "Partial payment amount, advance % and balance due date are set in the app (Apps → Partial Payment). Above that amount Cash on Delivery is hidden at checkout." },
+    { "type": "text", "id": "title", "label": "Popup title", "default": "Choose how you want to pay" },
+    { "type": "text", "id": "partial_label", "label": "Partial option title", "default": "Pay {percent}% advance" },
+    { "type": "text", "id": "partial_note", "label": "Partial option note", "default": "Pay {advance} now online, {balance} later." },
+    { "type": "text", "id": "full_label", "label": "Full option title", "default": "Pay full amount now" },
+    { "type": "text", "id": "full_note", "label": "Full option note", "default": "Pay {total} online at checkout." },
+    { "type": "text", "id": "button", "label": "Button text", "default": "Continue to checkout" },
+    { "type": "color", "id": "accent", "label": "Accent colour", "default": "#111111" },
+    {
+      "type": "checkbox",
+      "id": "hide_express",
+      "label": "Hide Buy it now / express buttons",
+      "info": "They skip the cart, so the popup can't run for them.",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

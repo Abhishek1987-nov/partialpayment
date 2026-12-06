@@ -1,0 +1,12 @@
+{
+  "payload": {
+    "export": "cart-payment-methods-transform-run",
+    "target": "cart.payment-methods.transform.run",
+    "input": {
+      "cart": { "cost": { "subtotalAmount": { "amount": "999.0" } }, "choice": { "value": "partial" } },
+      "paymentMethods": [{ "id": "gid://shopify/PaymentCustomizationPaymentMethod/1", "name": "Cash on Delivery (COD)" }],
+      "paymentCustomization": { "metafield": { "value": "{\"enabled\":true,\"threshold\":1000,\"percent\":20,\"balanceDue\":\"fulfillment\"}" } }
+    },
+    "output": { "operations": [] }
+  }
+}

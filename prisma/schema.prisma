@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+
+
+
+model DiscountCode {
+  id                Int      @id @default(autoincrement())
+  code              String
+  type              String
+  value             Float
+  usageLimit        Int?     
+  usedCount         Int      @default(0) // <--- ADD THIS LINE
+  shopifyId         String
+  shippingShopifyId String?
+  setName           String?
+  freeShipping  Boolean  @default(false)  // NEW FIELD
+  createdAt         DateTime @default(now())
+}
+
+
+
+model AppConfig {
+  id        Int    @id @default(1)
+  freeLimit Int    @default(30)
+}
+
+
+
+
+model SingleDiscountCode {
+  id                Int      @id @default(autoincrement())
+  code              String
+  type              String
+  value             Float
+  shopifyId         String
+  shippingShopifyId String?
+  createdAt         DateTime @default(now())
+
+  @@map("single_discount_code")
+}

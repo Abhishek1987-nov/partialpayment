@@ -1,0 +1,12 @@
+{
+  "payload": {
+    "export": "cart-payment-methods-transform-run",
+    "target": "cart.payment-methods.transform.run",
+    "input": {
+      "cart": { "cost": { "subtotalAmount": { "amount": "1500.0" } }, "choice": null },
+      "paymentMethods": [{ "id": "gid://shopify/PaymentCustomizationPaymentMethod/1", "name": "Cash on Delivery (COD)" }],
+      "paymentCustomization": { "metafield": null }
+    },
+    "output": { "operations": [] }
+  }
+}

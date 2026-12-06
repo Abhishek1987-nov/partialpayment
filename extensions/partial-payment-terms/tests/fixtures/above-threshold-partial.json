@@ -1,0 +1,20 @@
+{
+  "payload": {
+    "export": "cart-payment-methods-transform-run",
+    "target": "cart.payment-methods.transform.run",
+    "input": {
+      "cart": { "cost": { "subtotalAmount": { "amount": "2500.0" } }, "choice": { "value": "partial" } },
+      "paymentMethods": [
+        { "id": "gid://shopify/PaymentCustomizationPaymentMethod/1", "name": "Cash on Delivery (COD)" },
+        { "id": "gid://shopify/PaymentCustomizationPaymentMethod/2", "name": "(for testing) Bogus Gateway" }
+      ],
+      "paymentCustomization": { "metafield": { "value": "{\"enabled\":true,\"threshold\":1000,\"percent\":20,\"balanceDue\":\"fulfillment\"}" } }
+    },
+    "output": {
+      "operations": [
+        { "paymentMethodHide": { "paymentMethodId": "gid://shopify/PaymentCustomizationPaymentMethod/1" } },
+        { "paymentTermsSet": { "paymentTerms": { "event": { "trigger": "FULFILLMENT_CREATED", "deposit": { "percentage": 20 } } } } }
+      ]
+    }
+  }
+}
