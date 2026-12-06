@@ -63,15 +63,15 @@ Orders created from the partial-payment flow are tagged and store advance and ba
 
 The optional setting to record an advance as a Shopify manual payment requires Shopify Plus. Without it, staff can still mark the advance as received in the app for tracking.
 
-## Project Structure
+## Project Structure and Extension Types
 
-| Path | Purpose |
-| --- | --- |
-| `app/` | Embedded Shopify admin app, configuration, and webhook routes |
-| `extensions/partial-cod-modal/` | Theme app embed with the cart payment-choice popup |
-| `extensions/partial-payment-terms/` | Checkout Function for hiding COD and applying deposit terms |
-| `extensions/pay-balance/` | Customer account action for paying an outstanding balance |
-| `prisma/` | Database schema and migrations for app session storage |
+| Path | Shopify extension type | Purpose |
+| --- | --- | --- |
+| `app/` | App | Embedded Shopify admin app, configuration, and webhook routes |
+| `extensions/partial-cod-modal/` | `theme` | Theme app embed with the cart payment-choice popup |
+| `extensions/partial-payment-terms/` | `function` | Cart payment methods transform that hides COD and applies deposit terms |
+| `extensions/pay-balance/` | `ui_extension` | Customer account order action for paying an outstanding balance |
+| `prisma/` | App storage | Database schema and migrations for app session storage |
 
 ## Commands
 
